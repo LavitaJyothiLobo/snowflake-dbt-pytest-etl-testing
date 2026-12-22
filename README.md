@@ -8,7 +8,7 @@ data only.
 - dbt: sources, staging and mart models, seeds, snapshots, incremental models
 - dbt tests: unique, not_null, relationships, accepted_values, custom tests
 - Python: Pytest suite with a shared Snowflake fixture, pandas row-level reconciliation
-- Puthon test for validating tgt_student table
+- Python test for validating tgt_student table
 
 ## Defects the tests catch
 | Defect | Detected by |
