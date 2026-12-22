@@ -1,0 +1,39 @@
+name: Data validation tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    env:
+      SNOW_ACCOUNT: ${{ secrets.SNOW_ACCOUNT }}
+      SNOW_USER: ${{ secrets.SNOW_USER }}
+      SNOW_PASSWORD: ${{ secrets.SNOW_PASSWORD }}
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install libraries
+        run: python -m pip install -r requirements.txt
+
+      - name: Run checks that must pass
+        run: python -m pytest test_checks.py test_student.py -v
+
+      - name: Run reconciliation checks (known defects)
+        continue-on-error: true
+        run: python -m pytest test_snowflake.py test_compare.py test_nonulls.py -v --html=report.html --self-contained-html
+
+      - name: Save the report
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: report.html
